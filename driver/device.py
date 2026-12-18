@@ -43,7 +43,10 @@ def identify(uri):
     if (
         not match
         or "[PASS]" not in text
-        or "Samsung CLX-6260 Series" not in text
+        or not re.search(
+            r"(?im)^\s*printer-make-and-model \([^)]+\) = Samsung CLX-6260 Series\s*$",
+            text,
+        )
         or "application/postscript" not in text
         or "printer-is-accepting-jobs (boolean) = true" not in text
     ):

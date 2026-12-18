@@ -14,7 +14,7 @@ import subprocess as sp
 import sys
 import time
 
-from driver.device import identify, load
+from driver.device import identify, load, validate_uri
 
 SRC = Path(__file__).resolve().parent / "driver"
 
@@ -60,6 +60,56 @@ def vendor_data(path):
             "Samsung raster filter missing. Omit --samsung-ppd to use PostScript."
         )
     return data
+
+
+def installed_vendor():
+    resources = Path("/Library/Printers/PPDs/Contents/Resources")
+    for pattern in ("*6260*.ppd*", "*.lproj/*6260*.ppd*"):
+        for path in resources.glob(pattern):
+            try:
+                return vendor_data(path)
+            except (ValueError, OSError, EOFError):
+                continue
+    return None
+
+
+def discover():
+    # Only display Bonjour advertisements. Probe the selected printer later.
+    try:
+        result = sp.run(
+            [
+                "/usr/bin/ippfind",
+                "-T",
+                "3",
+                "_ipp._tcp",
+                "(",
+                "--txt-ty",
+                "CLX[- ]?6260",
+                "--or",
+                "--name",
+                "6260",
+                ")",
+                "--print",
+            ],
+            capture_output=True,
+            timeout=6,
+        )
+    except (OSError, sp.TimeoutExpired):
+        return []
+    found = set()
+    for uri in result.stdout.decode(errors="replace").splitlines():
+        try:
+            found.add(validate_uri(uri))
+        except ValueError:
+            continue
+    return sorted(found)
+
+
+def address(value):
+    value = value.strip()
+    if not value or ("://" not in value and any(c in value for c in "/:")):
+        raise ValueError("Enter a printer hostname, IPv4 address or IPP URI")
+    return validate_uri(value if "://" in value else f"ipp://{value}:631/ipp/printer")
 
 
 def stage(dest, identity, vendor=None):
@@ -222,20 +272,28 @@ def main():
         cmd.add_argument("uri")
         cmd.add_argument("--samsung-ppd", type=Path)
     sub.add_parser("remove")
+    sub.add_parser("find")
     args = p.parse_args()
     if sys.platform != "darwin" or os.getuid() == 0:
         p.error("Run as the signed-in macOS user without sudo")
+    if args.action == "find":
+        for uri in discover():
+            print(uri)
+        return
     if args.action == "remove":
         remove()
         return
     for name in ("CLXFast.ppd", "renderer.ppd"):
         run("/usr/bin/cupstestppd", SRC / name)
-    identity = identify(args.uri)
-    vendor = vendor_data(args.samsung_ppd) if args.samsung_ppd else None
+    identity = identify(address(args.uri))
+    vendor = vendor_data(args.samsung_ppd) if args.samsung_ppd else installed_vendor()
     print("CLX-6260 Series verified. QPDL", "enabled" if vendor else "off")
     if args.action == "install":
         install(identity, vendor)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (ValueError, OSError, sp.SubprocessError, RuntimeError) as error:
+        sys.exit(str(error))
