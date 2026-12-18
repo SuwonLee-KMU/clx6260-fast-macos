@@ -1,0 +1,22 @@
+{
+ OPERATION Validate-Job
+ GROUP operation-attributes-tag
+ ATTR charset attributes-charset utf-8
+ ATTR language attributes-natural-language en
+ ATTR uri printer-uri $uri
+ ATTR boolean ipp-attribute-fidelity true
+ ATTR mimeMediaType document-format application/vnd.samsung-SPL
+ ATTR name job-name CLXFast-Collated
+ GROUP job-attributes-tag
+ ATTR integer copies 1
+ ATTR collection media-col {
+   MEMBER collection media-size {
+     MEMBER integer x-dimension $width
+     MEMBER integer y-dimension $height
+   }
+   MEMBER keyword media-source $tray
+ }
+ ATTR keyword sides $sides
+ ATTR keyword print-color-mode $color
+ STATUS successful-ok
+}

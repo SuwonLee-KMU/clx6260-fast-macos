@@ -1,0 +1,24 @@
+{
+ OPERATION Print-Job
+ GROUP operation-attributes-tag
+ ATTR charset attributes-charset utf-8
+ ATTR language attributes-natural-language en
+ ATTR uri printer-uri $uri
+ ATTR mimeMediaType document-format application/postscript
+ ATTR name job-name CLXFast-Collated
+ GROUP job-attributes-tag
+ ATTR integer copies 1
+ ATTR collection media-col {
+   MEMBER collection media-size {
+     MEMBER integer x-dimension $width
+     MEMBER integer y-dimension $height
+   }
+   MEMBER keyword media-source $tray
+ }
+ ATTR keyword sides $sides
+ ATTR keyword print-color-mode $color
+ FILE $filename
+ STATUS successful-ok
+ STATUS successful-ok-ignored-or-substituted-attributes
+ EXPECT job-id
+}

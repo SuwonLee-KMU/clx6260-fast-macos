@@ -1,0 +1,101 @@
+*PPD-Adobe: "4.3"
+*FormatVersion: "4.3"
+*FileVersion: "1.0"
+*LanguageVersion: English
+*LanguageEncoding: ISOLatin1
+*PCFileName: "CLXFAST.PPD"
+*Manufacturer: "Samsung"
+*ModelName: "CLX-6260 Fast"
+*Product: "(Samsung CLX-6260 Series)"
+*PSVersion: "(3010.000) 0"
+*NickName: "CLX-6260 Fast"
+*ShortNickName: "CLX-6260 Fast"
+*LanguageLevel: "3"
+*ColorDevice: True
+*DefaultColorSpace: RGB
+*FileSystem: False
+*cupsVersion: 2.3
+*cupsLanguages: "ko"
+*cupsSNMPSupplies: False
+*cupsFilter2: "application/vnd.cups-pdf application/pdf 10 -"
+*DefaultResolution: 600dpi
+*RequiresPageRegion All: True
+*OpenUI *PageSize/Paper Size: PickOne
+*OrderDependency: 10 AnySetup *PageSize
+*DefaultPageSize: A4
+*PageSize A4: "<</PageSize[595 842]>>setpagedevice"
+*PageSize A5: "<</PageSize[420 595]>>setpagedevice"
+*PageSize Letter/US Letter: "<</PageSize[612 792]>>setpagedevice"
+*PageSize Legal/US Legal: "<</PageSize[612 1008]>>setpagedevice"
+*PageSize B5/JIS B5: "<</PageSize[516 729]>>setpagedevice"
+*CloseUI: *PageSize
+*OpenUI *PageRegion: PickOne
+*OrderDependency: 10 AnySetup *PageRegion
+*DefaultPageRegion: A4
+*PageRegion A4: "<</PageSize[595 842]>>setpagedevice"
+*PageRegion A5: "<</PageSize[420 595]>>setpagedevice"
+*PageRegion Letter: "<</PageSize[612 792]>>setpagedevice"
+*PageRegion Legal: "<</PageSize[612 1008]>>setpagedevice"
+*PageRegion B5: "<</PageSize[516 729]>>setpagedevice"
+*CloseUI: *PageRegion
+*DefaultImageableArea: A4
+*ImageableArea A4: "12 12 583 830"
+*ImageableArea A5: "12 12 408 583"
+*ImageableArea Letter: "12 12 600 780"
+*ImageableArea Legal: "12 12 600 996"
+*ImageableArea B5: "12 12 504 717"
+*DefaultPaperDimension: A4
+*PaperDimension A4: "595 842"
+*PaperDimension A5: "420 595"
+*PaperDimension Letter: "612 792"
+*PaperDimension Legal: "612 1008"
+*PaperDimension B5: "516 729"
+*OpenUI *InputSlot/Paper Source: PickOne
+*OrderDependency: 10 AnySetup *InputSlot
+*DefaultInputSlot: Tray1
+*InputSlot Tray1/Tray 1: "<</MediaPosition 1>>setpagedevice"
+*InputSlot MultiPurpose/MP Tray: "<</MediaPosition 2>>setpagedevice"
+*CloseUI: *InputSlot
+*ko.Translation InputSlot/용지함: ""
+*ko.InputSlot Tray1/용지함 1 (일반지): ""
+*ko.InputSlot MultiPurpose/다목적 용지함 (이면지): ""
+*OpenUI *ColorModel/Color Mode: PickOne
+*OrderDependency: 10 AnySetup *ColorModel
+*DefaultColorModel: RGB
+*ColorModel RGB/Color: "<</cupsColorSpace 19/cupsBitsPerColor 8/cupsColorOrder 0/cupsCompression 0>>setpagedevice"
+*ColorModel Gray/Grayscale: "<</cupsColorSpace 18/cupsBitsPerColor 8/cupsColorOrder 0/cupsCompression 0>>setpagedevice"
+*CloseUI: *ColorModel
+*ko.Translation ColorModel/색상 모드: ""
+*ko.ColorModel RGB/컬러: ""
+*ko.ColorModel Gray/흑백: ""
+*OpenUI *Duplex/Two-Sided: PickOne
+*OrderDependency: 10 AnySetup *Duplex
+*DefaultDuplex: DuplexNoTumble
+*Duplex None/Off: "<</Duplex false>>setpagedevice"
+*Duplex DuplexNoTumble/Long Edge: "<</Duplex true/Tumble false>>setpagedevice"
+*Duplex DuplexTumble/Short Edge: "<</Duplex true/Tumble true>>setpagedevice"
+*CloseUI: *Duplex
+*ko.Translation Duplex/양면 인쇄: ""
+*ko.Duplex None/단면: ""
+*ko.Duplex DuplexNoTumble/양면 (긴 쪽): ""
+*ko.Duplex DuplexTumble/양면 (짧은 쪽): ""
+*DefaultFont: Courier
+*Font Courier: Standard "(001.000)" Standard ROM
+*ko.Translation PageSize/용지 크기: ""
+*ko.PageSize A4/A4: ""
+*ko.PageSize A5/A5: ""
+*ko.PageSize Letter/US Letter: ""
+*ko.PageSize Legal/US Legal: ""
+*ko.PageSize B5/JIS B5: ""
+*UIConstraints: *Duplex DuplexNoTumble *PageSize A5
+*UIConstraints: *Duplex DuplexTumble *PageSize A5
+*UIConstraints: *PageSize A5 *Duplex DuplexNoTumble
+*UIConstraints: *PageSize A5 *Duplex DuplexTumble
+*UIConstraints: *Duplex DuplexNoTumble *PageSize B5
+*UIConstraints: *Duplex DuplexTumble *PageSize B5
+*UIConstraints: *PageSize B5 *Duplex DuplexNoTumble
+*UIConstraints: *PageSize B5 *Duplex DuplexTumble
+*UIConstraints: *InputSlot MultiPurpose *Duplex DuplexNoTumble
+*UIConstraints: *InputSlot MultiPurpose *Duplex DuplexTumble
+*UIConstraints: *Duplex DuplexNoTumble *InputSlot MultiPurpose
+*UIConstraints: *Duplex DuplexTumble *InputSlot MultiPurpose

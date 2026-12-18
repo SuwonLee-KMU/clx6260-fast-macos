@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+.ruff_cache/
+spool/
+device.json
+progress.tmp
+last-job.json
+*.pdf
+*.ps
+*.prn
+*.ppd.gz
+CLX-6260-mac.ppd
+dist/
